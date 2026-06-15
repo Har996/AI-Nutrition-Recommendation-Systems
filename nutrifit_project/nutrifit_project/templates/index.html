@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriFit AI — Smart Nutrition & Fitness</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #16a34a;
+      --green-light: #22c55e;
+      --green-dark: #14532d;
+      --gold: #d97706;
+      --gold-light: #fbbf24;
+      --cream: #fefce8;
+      --dark: #0f172a;
+      --mid: #1e293b;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --grad: linear-gradient(135deg, #14532d 0%, #16a34a 50%, #d97706 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f8fafc;
+      color: var(--dark);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, .96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .9rem 2rem;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: .2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, .8);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      padding: .45rem .8rem;
+      border-radius: 6px;
+      transition: all .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(22, 163, 74, .2);
+      color: var(--green-light);
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: .5rem;
+    }
+
+    .btn-nav-login {
+      border: 1.5px solid var(--green);
+      color: var(--green-light);
+      background: transparent;
+      padding: .4rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 600;
+      transition: all .2s;
+      text-decoration: none;
+    }
+
+    .btn-nav-login:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-nav-signup {
+      background: var(--grad);
+      color: #fff;
+      padding: .4rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 600;
+      border: none;
+      transition: all .2s;
+      text-decoration: none;
+    }
+
+    .btn-nav-signup:hover {
+      opacity: .88;
+      transform: translateY(-1px);
+    }
+
+    .nav-user {
+      color: #fff;
+      font-size: .85rem;
+      padding: .4rem .9rem;
+      background: rgba(22, 163, 74, .15);
+      border-radius: 8px;
+      border: 1px solid rgba(22, 163, 74, .3);
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      display: none;
+      padding-top: 70px;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ── HOME PAGE ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80') center/cover no-repeat;
+      opacity: .3;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15, 23, 42, .9) 0%, rgba(20, 83, 45, .7) 50%, rgba(15, 23, 42, .8) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(22, 163, 74, .15);
+      border: 1px solid rgba(22, 163, 74, .4);
+      color: var(--green-light);
+      padding: .35rem 1rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge span {
+      width: 6px;
+      height: 6px;
+      background: var(--green-light);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: rgba(255, 255, 255, .72);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      padding: .85rem 2rem;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(22, 163, 74, .4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: .85rem 2rem;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, .3);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green-light);
+      color: var(--green-light);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      padding: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--green-light);
+    }
+
+    .stat-lbl {
+      color: rgba(255, 255, 255, .6);
+      font-size: .82rem;
+      margin-top: .2rem;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: transform .5s;
+    }
+
+    .hero-img-wrap:hover {
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .floating-card {
+      position: absolute;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .fc1 {
+      bottom: -1rem;
+      left: -2rem;
+    }
+
+    .fc2 {
+      top: 1.5rem;
+      right: -2rem;
+    }
+
+    .fc-icon {
+      font-size: 1.6rem;
+    }
+
+    .fc-text strong {
+      display: block;
+      font-size: .95rem;
+      color: var(--dark);
+    }
+
+    .fc-text span {
+      font-size: .75rem;
+      color: #64748b;
+    }
+
+    /* FEATURES SECTION */
+    .section {
+      max-width: 1280px;
+      margin: auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      text-align: center;
+      margin-bottom: .75rem;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #64748b;
+      font-size: 1.05rem;
+      margin-bottom: 3.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--grad);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .1);
+    }
+
+    .feat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: .6rem;
+      color: var(--dark);
+    }
+
+    .feat-desc {
+      color: #64748b;
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    /* CONTENT SECTIONS */
+    .content-section {
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5, #f0fdf4);
+      padding: 5rem 0;
+    }
+
+    .content-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .content-img {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .1);
+    }
+
+    .content-img img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .content-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .content-text h2 em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .content-text p {
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .content-list {
+      list-style: none;
+      margin-bottom: 1.8rem;
+    }
+
+    .content-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      color: #475569;
+      margin-bottom: .8rem;
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    .content-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-section {
+      background: #fff;
+      padding: 5rem 0;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .testi-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid #fef3c7;
+    }
+
+    .testi-stars {
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .testi-text {
+      color: #475569;
+      font-style: italic;
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+      font-size: .95rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .testi-name strong {
+      display: block;
+      font-size: .95rem;
+    }
+
+    .testi-name span {
+      font-size: .8rem;
+      color: #94a3b8;
+    }
+
+    /* ABOUT / INFO sections for 1000-word article */
+    .article-section {
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .article-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .article-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin: 1.8rem 0 .7rem;
+      color: var(--green-dark);
+    }
+
+    .article-section p {
+      color: #475569;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .article-section ul {
+      color: #475569;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .article-section ul li {
+      margin-bottom: .5rem;
+      line-height: 1.7;
+    }
+
+    .article-img {
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+    }
+
+    .article-img img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-left: 4px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 1.5rem 1.8rem;
+      margin: 1.8rem 0;
+    }
+
+    .highlight-box p {
+      color: var(--green-dark);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* ── FORMS ── */
+    .form-page {
+      max-width: 700px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+
+    .form-page h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: .5rem;
+      color: var(--dark);
+    }
+
+    .form-page p.sub {
+      color: #64748b;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .08);
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .88rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: .45rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: .95rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color .2s;
+      background: #fff;
+      color: var(--dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .25s;
+      margin-top: .5rem;
+    }
+
+    .btn-submit:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #dc2626;
+      padding: .75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      font-size: .9rem;
+    }
+
+    .success-msg {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #15803d;
+      padding: .75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      font-size: .9rem;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: .9rem;
+      color: #64748b;
+    }
+
+    .auth-switch a {
+      color: var(--green);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* ── DIET RESULT ── */
+    .result-wrap {
+      max-width: 900px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+
+    .result-header {
+      background: var(--grad);
+      border-radius: 20px;
+      padding: 2.5rem;
+      color: #fff;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .result-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: .5rem;
+    }
+
+    .result-header .meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, .15);
+      padding: .4rem 1rem;
+      border-radius: 50px;
+      font-size: .88rem;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .result-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .result-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .meal-item {
+      display: flex;
+      flex-direction: column;
+      padding: .9rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .meal-item:last-child {
+      border: none;
+    }
+
+    .meal-name {
+      font-weight: 600;
+      color: var(--green-dark);
+      font-size: .9rem;
+      margin-bottom: .2rem;
+    }
+
+    .meal-desc {
+      color: #64748b;
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .day-item {
+      display: flex;
+      gap: 1rem;
+      padding: .8rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .day-item:last-child {
+      border: none;
+    }
+
+    .day-label {
+      font-weight: 700;
+      color: var(--green);
+      font-size: .82rem;
+      min-width: 80px;
+    }
+
+    .day-plan {
+      color: #475569;
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .note-box {
+      grid-column: 1/-1;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      color: #92400e;
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    /* ── BMI PAGE ── */
+    .bmi-page {
+      max-width: 800px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+
+    .bmi-result-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .08);
+      margin-top: 2rem;
+    }
+
+    .bmi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: .3rem;
+    }
+
+    .bmi-cat {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .bmi-bar-wrap {
+      background: #f1f5f9;
+      border-radius: 50px;
+      height: 16px;
+      margin: 1.5rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .bmi-bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      transition: width 1s ease;
+    }
+
+    .bmi-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .75rem;
+      color: #94a3b8;
+      margin-top: .5rem;
+    }
+
+    .bmi-proba-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .proba-card {
+      text-align: center;
+      padding: 1.2rem .8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .proba-pct {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .proba-lbl {
+      font-size: .75rem;
+      color: #64748b;
+      margin-top: .2rem;
+    }
+
+    .ml-badge {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: .8rem 1.2rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #15803d;
+      font-size: .9rem;
+    }
+
+    /* ── CHATBOT ── */
+    .chat-wrap {
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .chat-header {
+      background: var(--grad);
+      border-radius: 20px 20px 0 0;
+      padding: 1.8rem 2rem;
+      color: #fff;
+    }
+
+    .chat-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: .3rem;
+    }
+
+    .chat-header p {
+      opacity: .8;
+      font-size: .9rem;
+    }
+
+    .chat-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 1.5rem;
+      min-height: 380px;
+      max-height: 430px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg {
+      display: flex;
+      gap: .8rem;
+      animation: slideIn .3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .msg.user {
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    .msg.user .msg-avatar {
+      background: #e2e8f0;
+      color: var(--dark);
+    }
+
+    .msg-bubble {
+      max-width: 75%;
+      padding: .9rem 1.2rem;
+      border-radius: 16px;
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    .msg.bot .msg-bubble {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--dark);
+      border-radius: 4px 16px 16px 16px;
+    }
+
+    .msg.user .msg-bubble {
+      background: var(--grad);
+      color: #fff;
+      border-radius: 16px 4px 16px 16px;
+    }
+
+    .chat-footer {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      padding: 1.2rem;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: .8rem;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: .75rem 1.2rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: .95rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    #chat-input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    #send-btn {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: .75rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: .95rem;
+    }
+
+    #send-btn:hover {
+      opacity: .9;
+    }
+
+    .chat-suggestions {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .suggestion {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--green-dark);
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .suggestion:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .typing {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      animation: bounce .8s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: .15s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: .3s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(.8)
+      }
+
+      40% {
+        transform: scale(1.2)
+      }
+    }
+
+    /* ── TRAINER ── */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .trainer-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all .3s;
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .1);
+    }
+
+    .trainer-card-top {
+      background: var(--grad);
+      padding: 2rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    .trainer-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .trainer-card-top h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: .3rem;
+    }
+
+    .trainer-card-top p {
+      opacity: .85;
+      font-size: .85rem;
+    }
+
+    .trainer-card-body {
+      padding: 1.5rem;
+    }
+
+    .trainer-info {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .trainer-info span {
+      font-size: .88rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .trainer-info span strong {
+      color: var(--dark);
+    }
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal.open {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+
+.close-btn {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.phone-reveal {
+  margin-top: 15px;
+  color: green;
+  font-weight: bold;
+}
+
+.error-msg {
+  margin-top: 15px;
+  color: red;
+}
+    .btn-unlock {
+      width: 100%;
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: .75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: .9rem;
+    } 
+
+    .btn-unlock:hover {
+      opacity: .9;
+    }
+
+    .upi-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upi-modal.open {
+      display: flex;
+    }
+
+    .upi-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .upi-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: .8rem;
+    }
+
+    .upi-box p {
+      color: #64748b;
+      font-size: .9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .upi-id {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: .8rem 1.2rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .upi-actions {
+      display: flex;
+      gap: .8rem;
+      justify-content: center;
+    }
+
+    .btn-paid {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: .75rem 1.8rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #64748b;
+      border: none;
+      padding: .75rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .phone-reveal {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-top: 1rem;
+      color: #15803d;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* ── FEEDBACK ── */
+    .star-row {
+      display: flex;
+      gap: .4rem;
+      margin-bottom: .5rem;
+    }
+
+    .star {
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #d1d5db;
+      transition: color .15s;
+    }
+
+    .star.active,
+    .star:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, .75);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: .88rem;
+      line-height: 1.75;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255, 255, 255, .6);
+      text-decoration: none;
+      font-size: .88rem;
+      margin-bottom: .6rem;
+      transition: color .2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--green-light);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: .8rem;
+      margin-top: 1.2rem;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .social-btn:hover {
+      background: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: .83rem;
+      color: rgba(255, 255, 255, .4);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, .4);
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--green-light);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--grad);
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      margin-bottom: .5rem;
+    }
+
+    .page-header p {
+      opacity: .85;
+      font-size: 1rem;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+
+      .hero-content,
+      .content-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .bmi-proba-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════ NAV ══════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#" onclick="showPage('home')">🌿 NutriFit AI</a>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+        <a href="#" onclick="showPage('diet')" id="nav-diet">Diet & Workout</a>
+        <a href="#" onclick="showPage('chatbot')" id="nav-chatbot">AI Assistant</a>
+        <a href="#" onclick="showPage('bmi')" id="nav-bmi">BMI Calculator</a>
+        <a href="/trainer" onclick="showPage('trainer')" id="nav-trainer">Trainer Appointment</a>
+        <a href="#" onclick="showPage('feedback')" id="nav-feedback">Feedback</a>
+      </div>
+      <div class="nav-auth">
+        {% if user %}
+        <span class="nav-user">👋 {{ user }}</span>
+        <a href="/logout" class="btn-nav-login">Logout</a>
+        {% else %}
+        <a href="#" onclick="showPage('login')" class="btn-nav-login">Login</a>
+        <a href="#" onclick="showPage('signup')" class="btn-nav-signup">Sign Up</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════ HOME PAGE ══════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge"><span></span>AI-Powered Nutrition Platform</div>
+          <h1 class="hero-title">Transform Your Body with <em>Smart Nutrition</em> & Fitness</h1>
+          <p class="hero-desc">NutriFit AI combines machine learning and nutritional science to deliver personalized
+            diet plans, workout routines, and real-time guidance. Your health journey starts here — intelligent,
+            data-driven, and completely tailored to you.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showPage('diet')">🥗 Get My Diet Plan</button>
+            <button class="btn-outline" onclick="showPage('chatbot')">💬 Talk to AI</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-num">10K+</div>
+              <div class="stat-lbl">Diet Plans Generated</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">98%</div>
+              <div class="stat-lbl">User Satisfaction</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">50+</div>
+              <div class="stat-lbl">Certified Trainers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">ML</div>
+              <div class="stat-lbl">Powered Recommendations</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&q=80" alt="Healthy Food" />
+          </div>
+          <div class="floating-card fc1">
+            <div class="fc-icon">🎯</div>
+            <div class="fc-text"><strong>Personalised Plans</strong><span>Based on your health profile</span></div>
+          </div>
+          <div class="floating-card fc2">
+            <div class="fc-icon">🤖</div>
+            <div class="fc-text"><strong>AI Chatbot</strong><span>24/7 Nutrition Guidance</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <div class="section">
+      <h2 class="section-title">Everything You Need to <em>Thrive</em></h2>
+      <p class="section-sub">Our AI-powered platform brings together nutrition science, fitness planning, and expert
+        coaching in one beautifully designed experience.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feat-icon">🥗</div>
+          <h3 class="feat-title">Personalised Diet Plans</h3>
+          <p class="feat-desc">Get meal plans tailored to your age, weight, food preferences, and health conditions.
+            Whether vegetarian or non-vegetarian, we've got you covered.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">💪</div>
+          <h3 class="feat-title">Smart Workout Routines</h3>
+          <p class="feat-desc">Customised weekly workout plans based on your BMI, fitness level, and health goals — from
+            beginner-friendly to advanced athlete training.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🤖</div>
+          <h3 class="feat-title">AI Nutrition Assistant</h3>
+          <p class="feat-desc">Ask anything about diet, macros, supplements, or fitness. Our NLP-powered chatbot gives
+            instant, accurate nutrition and wellness advice.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">📊</div>
+          <h3 class="feat-title">BMI & Health Analytics</h3>
+          <p class="feat-desc">Logistic Regression ML model analyzes your BMI with confidence scores, visual charts, and
+            personalised health category insights.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🏋️</div>
+          <h3 class="feat-title">Certified Trainers</h3>
+          <p class="feat-desc">Book sessions with verified fitness experts in weight loss, yoga, strength training, and
+            sports nutrition via secure UPI payments.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">📱</div>
+          <h3 class="feat-title">Progress Tracking</h3>
+          <p class="feat-desc">All your diet logs, BMI history, and feedback are securely saved so you can track your
+            transformation journey over time.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTICLE — ~1000 words about diet and workout -->
+    <div class="content-section">
+      <div class="article-section" style="max-width:1280px;margin:auto;padding:0 2rem;">
+        <h2
+          style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);text-align:center;margin-bottom:.7rem;">
+          The Science of <em style="color:var(--green);font-style:normal;">Smart Nutrition</em> & Fitness</h2>
+        <p style="text-align:center;color:#64748b;margin-bottom:3rem;font-size:1.05rem;">Evidence-based guidance to help
+          you build a healthier, stronger body.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+          <div>
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-dark);margin-bottom:.8rem;">
+              🌱 Why Personalised Nutrition Matters</h3>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;">No two human bodies are identical. Your
+              metabolic rate, hormonal profile, gut microbiome, and lifestyle factors all influence how your body
+              responds to food. Generic diet advice — "eat less, move more" — fails millions of people every year
+              because it ignores this fundamental truth. Personalised nutrition, powered by artificial intelligence and
+              machine learning, changes everything by analysing your unique profile and crafting recommendations that
+              actually work for <em>you</em>.</p>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;">Research published in nutrition journals
+              consistently shows that individuals who follow personalised diet plans achieve 2 to 3 times better
+              outcomes in weight management, blood sugar control, and energy levels compared to those following generic
+              population-level guidelines. The difference lies in precision: the right macronutrient ratios, meal
+              timing, and food choices for your specific body, age, activity level, and health conditions.</p>
+            <div class="highlight-box">
+              <p>💡 <strong>Key Insight:</strong> A calorie is not just a calorie. 300 calories from lentils affects
+                your blood sugar, hunger hormones, and muscle protein synthesis very differently than 300 calories from
+                refined white bread.</p>
+            </div>
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-dark);margin:1.8rem 0 .8rem;">
+              🍽️ Building Your Perfect Diet Plan</h3>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;">A scientifically balanced diet rests on four
+              pillars: adequate macronutrients (carbohydrates, proteins, and healthy fats), sufficient micronutrients
+              (vitamins and minerals), optimal hydration, and appropriate caloric balance relative to your energy
+              expenditure.</p>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;"><strong>Carbohydrates</strong> should
+              constitute 45–65% of total daily calories. Choose complex carbohydrates — brown rice, oats, sweet potato,
+              whole wheat roti — which release glucose slowly, sustaining energy without insulin spikes. For diabetics,
+              low-glycemic index foods become even more critical.</p>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;"><strong>Protein</strong> fuels muscle repair
+              and growth, supports immune function, and promotes satiety. Active individuals should target 1.6–2.2 grams
+              per kilogram of body weight daily. Excellent vegetarian protein sources include paneer, lentils,
+              chickpeas, tofu, soya chunks, and Greek yogurt. For non-vegetarians, chicken breast, fish, and eggs are
+              complete protein powerhouses.</p>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;"><strong>Healthy fats</strong> from nuts,
+              seeds, avocados, olive oil, and fatty fish provide essential fatty acids, support hormonal health, and
+              enhance absorption of fat-soluble vitamins A, D, E, and K. Aim for fats to constitute 20–35% of daily
+              calories, prioritising unsaturated sources.</p>
+          </div>
+          <div>
+            <div class="article-img"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=700&q=80"
+                alt="Nutrition" /></div>
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-dark);margin:1.5rem 0 .8rem;">
+              💪 The Power of Strategic Exercise</h3>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;">Exercise is not merely about burning calories
+              — it is one of the most powerful medicines known to science. Regular physical activity improves
+              cardiovascular health, strengthens bones, enhances insulin sensitivity, boosts mood through endorphin
+              release, improves sleep quality, and significantly reduces the risk of chronic diseases including type 2
+              diabetes, hypertension, and certain cancers.</p>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;">The World Health Organization recommends at
+              least 150–300 minutes of moderate-intensity aerobic activity per week for adults, plus
+              muscle-strengthening activities on 2 or more days per week. However, the optimal exercise prescription
+              depends on your current fitness level, BMI, age, and health status — which is precisely why our AI
+              generates personalised weekly workout plans.</p>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;"><strong>Strength training</strong> deserves
+              special mention. Many people — especially women — avoid weightlifting out of fear of becoming bulky. The
+              truth is that resistance training is one of the most effective tools for fat loss, because muscle tissue
+              is metabolically active: each kilogram of muscle burns approximately 13 calories per day at rest, compared
+              to just 4.5 calories for fat tissue. Building muscle raises your Basal Metabolic Rate (BMR), creating a
+              virtuous cycle of easier weight management.</p>
+            <div class="highlight-box">
+              <p>🏋️ <strong>Pro Tip:</strong> Combining cardio (3×/week) and strength training (3×/week) produces
+                superior fat loss and body composition results compared to cardio alone, according to multiple
+                randomised controlled trials.</p>
+            </div>
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-dark);margin:1.5rem 0 .8rem;">
+              💧 Hydration & Recovery</h3>
+            <p style="color:#475569;line-height:1.85;margin-bottom:1rem;">Water is the most overlooked nutrient.
+              Dehydration of even 1–2% of body weight impairs physical and cognitive performance. Aim for 2–2.5 litres
+              daily, more during exercise or hot weather. Sleep — 7–9 hours for adults — is when muscle repair, hormonal
+              regulation, and metabolic reset occur. Neglecting sleep sabotages even the most perfect diet and workout
+              plan.</p>
+            <p style="color:#475569;line-height:1.85;">Our NutriFit AI platform integrates all these evidence-based
+              principles to generate your personalised, actionable plan. Start your transformation today — your
+              healthiest self is waiting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="testimonials-section">
+      <div class="section" style="padding-top:0;">
+        <h2 class="section-title" style="margin-top:0;">Real <em>Transformations</em></h2>
+        <p class="section-sub">Thousands of users have transformed their health with NutriFit AI.</p>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The personalised diet plan was a game-changer. Lost 12 kg in 3 months while actually
+              enjoying my meals. The AI chatbot answered every question I had about nutrition instantly!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">A</div>
+              <div class="testi-name"><strong>Arjun Mehta</strong><span>Software Engineer, Delhi</span></div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"As a diabetic, I was scared to experiment with diets. NutriFit AI gave me a safe,
+              medically-aware plan. My blood sugar is now perfectly controlled and I feel more energetic."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">P</div>
+              <div class="testi-name"><strong>Priya Nair</strong><span>Teacher, Bangalore</span></div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The BMI calculator with the ML confidence score really opened my eyes. Booked a
+              trainer through the platform and have been consistently hitting the gym for 6 months now!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">R</div>
+              <div class="testi-name"><strong>Rahul Sharma</strong><span>Student, Ludhiana</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#" onclick="showPage('home')">🌿 NutriFit AI</a>
+          <p>India's leading AI-powered nutrition and fitness platform. Personalised plans, certified trainers, and
+            intelligent guidance for your complete health transformation.</p>
+          <div class="footer-socials">
+            <a class="social-btn" href="#">📘</a>
+            <a class="social-btn" href="#">📸</a>
+            <a class="social-btn" href="#">🐦</a>
+            <a class="social-btn" href="#">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('diet')">Diet & Workout Plan</a>
+          <a href="#" onclick="showPage('chatbot')">AI Assistant</a>
+          <a href="#" onclick="showPage('bmi')">BMI Calculator</a>
+          <a href="/trainer" onclick="showPage('trainer')">Trainer Appointment</a>
+          <a href="#" onclick="showPage('feedback')">Feedback</a>
+        </div>
+        <div class="footer-col">
+          <h4>Health Topics</h4>
+          <a href="#">Weight Loss</a>
+          <a href="#">Muscle Gain</a>
+          <a href="#">Diabetes Nutrition</a>
+          <a href="#">Heart Health</a>
+          <a href="#">Vegetarian Diets</a>
+          <a href="#">Sports Nutrition</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <a href="#">📧 support@nutrifit.ai</a>
+          <a href="#">📞 +91 98765 43210</a>
+          <a href="#">📍 Ludhiana, Punjab, India</a>
+          <a href="#">🕒 Mon–Sat: 9 AM – 7 PM</a>
+          <br />
+          <a href="#" onclick="showPage('signup')" class="btn-primary"
+            style="font-size:.85rem;padding:.6rem 1.2rem;display:inline-block;margin-top:.5rem;">Join Free Today</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 NutriFit AI by Harmandeep. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════ DIET PAGE ══════════════════════════════ -->
+  <div class="page" id="page-diet">
+    <div class="page-header">
+      <h1>🥗 Personalised Diet & Workout Plan</h1>
+      <p>Enter your details below and our AI will generate a complete plan just for you</p>
+    </div>
+
+    {% if show_diet_result %}
+    <div class="result-wrap">
+      <div class="result-header">
+        <h2>Your Personalised Plan, {{ user_name }}! 🎉</h2>
+        <p>AI-generated based on your health profile</p>
+        <div class="meta">
+          <span class="meta-item">📊 BMI: {{ bmi }} — {{ bmi_category }}</span>
+          <span class="meta-item">🎯 Goal: {{ diet.goal }}</span>
+          <span class="meta-item">🔥 {{ diet.daily_calories }} kcal/day</span>
+        </div>
+      </div>
+
+      {% if diet.disease_note %}
+      <div class="note-box" style="margin-bottom:1.5rem;">{{ diet.disease_note }}</div>
+      {% endif %}
+      {% if diet.age_note %}
+      <div class="note-box" style="margin-bottom:1.5rem;background:#eff6ff;border-color:#bfdbfe;color:#1e40af;">{{
+        diet.age_note }}</div>
+      {% endif %}
+
+      <div class="result-grid">
+        <div class="result-card">
+          <h3>🍽️ Daily Meal Plan</h3>
+          {% for meal_name, meal_desc in diet.meals.items() %}
+          <div class="meal-item">
+            <div class="meal-name">{{ meal_name }}</div>
+            <div class="meal-desc">{{ meal_desc }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="result-card">
+          <h3>📋 Nutrition Tips</h3>
+          <div class="meal-item">
+            <div class="meal-name">💧 Water Intake</div>
+            <div class="meal-desc">{{ diet.water_intake }}</div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-name">💪 Best Protein Sources</div>
+            <div class="meal-desc">{{ diet.protein_sources }}</div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-name">🏋️ Workout Intensity</div>
+            <div class="meal-desc">{{ workout.intensity }}</div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-name">🔥 Warm-Up</div>
+            <div class="meal-desc">{{ workout.warm_up }}</div>
+          </div>
+          <div class="meal-item">
+            <div class="meal-name">🧘 Cool-Down</div>
+            <div class="meal-desc">{{ workout.cool_down }}</div>
+          </div>
+          {% if workout.note %}
+          <div class="meal-item">
+            <div class="meal-name">📌 Special Note</div>
+            <div class="meal-desc">{{ workout.note }}</div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="result-card" style="grid-column:1/-1;">
+          <h3>🗓️ Weekly Workout Schedule</h3>
+          {% for day, plan in workout.weekly_plan.items() %}
+          <div class="day-item">
+            <div class="day-label">{{ day }}</div>
+            <div class="day-plan">{{ plan }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="btn-primary" onclick="showPage('diet')" style="margin-right:1rem;">📝 Generate New Plan</button>
+        <button class="btn-outline" onclick="showPage('chatbot')"
+          style="background:transparent;color:var(--dark);border-color:#d1d5db;">💬 Ask AI About Your Plan</button>
+      </div>
+    </div>
+
+    {% else %}
+    <div class="form-page">
+      <div class="form-card">
+        <h1 style="margin-bottom:.3rem;">Generate Your Plan</h1>
+        <p class="sub">Fill in your details for a personalised AI diet and workout plan</p>
+        <form method="POST" action="/diet-plan">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input type="text" name="name" placeholder="Your name"
+                required /></div>
+            <div class="form-group"><label>Age (years)</label><input type="number" name="age" placeholder="e.g. 22"
+                min="10" max="90" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Weight (kg)</label><input type="number" name="weight" step="0.1"
+                placeholder="e.g. 65" required /></div>
+            <div class="form-group"><label>Height (cm)</label><input type="number" name="height" step="0.1"
+                placeholder="e.g. 170" required /></div>
+          </div>
+          <div class="form-group">
+            <label>Food Preference</label>
+            <select name="preference">
+              <option value="Vegetarian">🥦 Vegetarian</option>
+              <option value="Non-Vegetarian">🍗 Non-Vegetarian</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Any Health Conditions / Diseases</label>
+            <input type="text" name="disease" placeholder="e.g. Diabetes, Hypertension, None" />
+          </div>
+          <button type="submit" class="btn-submit">🤖 Generate My AI Plan</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- ══════════════════════════════ CHATBOT PAGE ══════════════════════════════ -->
+  <div class="page" id="page-chatbot">
+    <div class="page-header">
+      <h1>🤖 AI Nutrition Assistant</h1>
+      <p>Ask me anything about diet, nutrition, fitness, BMI, or healthy living</p>
+    </div>
+    <div class="chat-wrap">
+      <div class="chat-header">
+        <h2>💬 NutriFit AI Chatbot</h2>
+        <p>Powered by NLP • Trained on nutrition & fitness data • Always available</p>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="msg bot">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">Namaste! 🌿 I'm your NutriFit AI Assistant. I can help you with diet plans, nutrition
+            advice, workout tips, BMI questions, and healthy lifestyle guidance. What would you like to know today?
+          </div>
+        </div>
+      </div>
+      <div class="chat-footer">
+        <div class="chat-suggestions">
+          <span class="suggestion" onclick="sendSuggestion('What is BMI?')">What is BMI?</span>
+          <span class="suggestion" onclick="sendSuggestion('How to lose weight?')">How to lose weight?</span>
+          <span class="suggestion" onclick="sendSuggestion('What are high protein vegetarian foods?')">Protein foods for
+            veg</span>
+          <span class="suggestion" onclick="sendSuggestion('How much water should I drink daily?')">Daily water
+            intake</span>
+          <span class="suggestion" onclick="sendSuggestion('What is a balanced diet?')">Balanced diet</span>
+          <span class="suggestion" onclick="sendSuggestion('How to build muscle?')">Build muscle</span>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask about nutrition, diet, workouts..."
+            onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button id="send-btn" onclick="sendMessage()">Send ➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ BMI PAGE ══════════════════════════════ -->
+  <div class="page" id="page-bmi">
+    <div class="page-header">
+      <h1>📊 BMI Calculator</h1>
+      <p>Powered by Logistic Regression ML Model — get your BMI with AI confidence score</p>
+    </div>
+    <div class="bmi-page">
+      <div class="form-card">
+        <h2 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Calculate Your BMI</h2>
+        <form method="POST" action="/bmi">
+          <div class="form-row">
+            <div class="form-group"><label>Age (years)</label><input type="number" name="age" placeholder="e.g. 22"
+                required min="5" max="100" /></div>
+            <div class="form-group"><label>Weight (kg)</label><input type="number" name="weight" step="0.1"
+                placeholder="e.g. 65" required /></div>
+          </div>
+          <div class="form-group"><label>Height (cm)</label><input type="number" name="height" step="0.1"
+              placeholder="e.g. 170" required /></div>
+          <button type="submit" class="btn-submit">📊 Calculate BMI with ML</button>
+        </form>
+      </div>
+
+      {% if bmi_result %}
+      <div class="bmi-result-card">
+        <div class="bmi-value" style="color:  {{ bmi_result.color }}">{{ bmi_result.bmi }}</div>
+        <div class="bmi-cat" style="color: {{ bmi_result.color }}">{{ bmi_result.category }}</div>
+
+        <div class="bmi-bar-wrap">
+          {% set pct = [(bmi_result.bmi - 10) / 30 * 100, 100] | min %}
+          {% set pct = [pct, 0] | max %}
+          <div class="bmi-bar-fill" style="width: {{pct}} %;background: {{ bmi_result.color }};"></div>
+        </div>
+        <div class="bmi-bar-labels"><span>Underweight &lt;18.5</span><span>Normal 18.5–24.9</span><span>Overweight
+            25–29.9</span><span>Obese 30+</span></div>
+
+        <div class="ml-badge">🤖 ML Model Confidence: <strong>{{ bmi_result.confidence }}%</strong> — Logistic
+          Regression (Scikit-Learn)</div>
+
+        <div class="bmi-proba-grid" style="margin-top:1.5rem;">
+          <div class="proba-card">
+            <div class="proba-pct" style="color:#3b82f6">{{ bmi_result.probabilities.Underweight }}%</div>
+            <div class="proba-lbl">Underweight</div>
+          </div>
+          <div class="proba-card">
+            <div class="proba-pct" style="color:#22c55e">{{ bmi_result.probabilities.Normal }}%</div>
+            <div class="proba-lbl">Normal</div>
+          </div>
+          <div class="proba-card">
+            <div class="proba-pct" style="color:#f59e0b">{{ bmi_result.probabilities.Overweight }}%</div>
+            <div class="proba-lbl">Overweight</div>
+          </div>
+          <div class="proba-card">
+            <div class="proba-pct" style="color:#ef4444">{{ bmi_result.probabilities.Obese }}%</div>
+            <div class="proba-lbl">Obese</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;text-align:center;">
+          {% if bmi_result.category == 'Underweight' %}<p style="color:#3b82f6;font-weight:500">💡 Recommendation:
+            Increase caloric intake with nutrient-dense foods. Focus on strength training to build muscle mass.</p>
+          {% elif bmi_result.category == 'Normal Weight' %}<p style="color:#22c55e;font-weight:500">✅ Great job!
+            Maintain your healthy weight with balanced nutrition and regular exercise.</p>
+          {% elif bmi_result.category == 'Overweight' %}<p style="color:#f59e0b;font-weight:500">⚠️ Recommendation:
+            Create a moderate calorie deficit and add cardio exercise 4–5 times per week.</p>
+          {% else %}<p style="color:#ef4444;font-weight:500">🚨 Please consult a healthcare professional. Start with
+            low-impact exercise and a medically supervised diet plan.</p>
+          {% endif %}
+          <button class="btn-primary" onclick="showPage('diet')" style="margin-top:1.2rem;">🥗 Get Diet Plan for My
+            BMI</button>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- BMI Reference Table -->
+      <div style="background:#fff;border-radius:16px;padding:2rem;margin-top:2rem;border:1px solid var(--border);">
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem;">📋 BMI Categories Reference</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:.92rem;">
+          <tr style="background:#f8fafc;">
+            <th style="padding:.75rem;text-align:left;border-bottom:2px solid #e2e8f0;">Category</th>
+            <th style="padding:.75rem;text-align:left;border-bottom:2px solid #e2e8f0;">BMI Range</th>
+            <th style="padding:.75rem;text-align:left;border-bottom:2px solid #e2e8f0;">Health Risk</th>
+          </tr>
+          <tr style="border-bottom:1px solid #f1f5f9;">
+            <td style="padding:.7rem;color:#3b82f6;font-weight:600;">Underweight</td>
+            <td style="padding:.7rem;">&lt; 18.5</td>
+            <td style="padding:.7rem;color:#64748b;">Malnutrition, bone loss, immune deficiency</td>
+          </tr>
+          <tr style="border-bottom:1px solid #f1f5f9;background:#f0fdf4;">
+            <td style="padding:.7rem;color:#22c55e;font-weight:600;">Normal Weight</td>
+            <td style="padding:.7rem;">18.5 – 24.9</td>
+            <td style="padding:.7rem;color:#64748b;">Lowest health risk — maintain this range</td>
+          </tr>
+          <tr style="border-bottom:1px solid #f1f5f9;">
+            <td style="padding:.7rem;color:#f59e0b;font-weight:600;">Overweight</td>
+            <td style="padding:.7rem;">25 – 29.9</td>
+            <td style="padding:.7rem;color:#64748b;">Increased risk of diabetes, hypertension</td>
+          </tr>
+          <tr>
+            <td style="padding:.7rem;color:#ef4444;font-weight:600;">Obese</td>
+            <td style="padding:.7rem;">≥ 30</td>
+            <td style="padding:.7rem;color:#64748b;">High risk of cardiovascular disease, type 2 diabetes</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ TRAINER PAGE ══════════════════════════════ -->
+  <div class="page" id="page-trainer">
+    <div class="page-header">
+      <h1>🏋️ Book a Certified Trainer</h1>
+      <p>Unlock trainer contact details via secure UPI payment — verified professionals only</p>
+      </div>
+    <div style="max-width:1200px;margin:auto;">
+      <div class="trainer-grid">
+        {%if trainers %}
+        {%for trainer in trainers%}
+        <div class="trainer-card">
+          <div class="trainer-card-top">
+            <div class="trainer-avatar">💪</div>
+            <h3>{{trainer.name}}</h3>
+            <p>{{trainer.specialty}}</p>
+          </div>
+          <div class="trainer-card-body">
+            <div class="trainer-info">
+              <span>⏱️ <strong>{{ trainer.experience }}</strong> experience</span>
+              <span>💰 <strong>{{ trainer.price }}</strong></span>
+              <span>📍 Online + Offline sessions available</span>
+              <span>✅ Certified & Background Verified</span>
+            </div>
+            <button class="btn-unlock"
+              onclick="openUPI('{{ trainer.name }}','{{ trainer.upi }}','{{ trainer.price }}')">🔓 Unlock Contact via
+              UPI</button>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>no trainers available</p>
+        {% endif %}
+        </div>
+      </div>
+   
+    <!-- UPI Modal -->
+     <div class="upi-modal" id="upi-modal">
+      <div class="upi-box">
+        <h3>💳 Unlock Trainer Contact</h3>
+        <p>Complete a secure UPI payment to unlock the trainer's phone number</p>
+        <div style="font-size:1rem;color:#374151;margin-bottom:.8rem;">Trainer: <strong
+            id="modal-trainer-name"></strong></div>
+        <div style="font-size:.9rem;color:#64748b;margin-bottom:1rem;">Amount: <strong id="modal-price"></strong></div>
+        <div class="upi-id" id="modal-upi"></div>
+        <p style="font-size:.8rem;color:#94a3b8;margin-bottom:1.2rem;">Open any UPI app (GPay, PhonePe, Paytm) →
+          Send payment → Click "I've Paid"</p>
+        <div id="phone-reveal-area"></div>
+        <div class="upi-actions">
+          <button class="btn-paid" onclick="confirmPayment()">✅ I've Paid</button>
+          <button class="btn-cancel" onclick="closeUPI()">Cancel</button>
+        </div> 
+      </div>
+    </div> 
+  </div> 
+
+  <!-- ══════════════════════════════ FEEDBACK PAGE ══════════════════════════════ -->
+  <div class="page" id="page-feedback">
+    <div class="page-header">
+      <h1>💬 Share Your Feedback</h1>
+      <p>Help us improve NutriFit AI with your valuable experience</p>
+    </div>
+    <div class="form-page">
+      {% if feedback_success %}
+      <div class="success-msg">🎉 Thank you for your feedback! Your response has been saved. We really
+        appreciate it!</div>
+      {% endif %}
+      <div class="form-card">
+        <h2 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Rate Your Experience</h2>
+        <form method="POST" action="/feedback">
+          <div class="form-row">
+            <div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="Enter your name"
+                required /></div>
+            <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"
+                required /></div>
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="star-row" id="star-row">
+              <span class="star" data-val="1" onclick="setRating(1)">★</span>
+              <span class="star" data-val="2" onclick="setRating(2)">★</span>
+              <span class="star" data-val="3" onclick="setRating(3)">★</span>
+              <span class="star" data-val="4" onclick="setRating(4)">★</span>
+              <span class="star" data-val="5" onclick="setRating(5)">★</span>
+            </div>
+            <input type="hidden" name="rating" id="rating-val" value="5" />
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea name="message" rows="5" placeholder="Share your experience with NutriFit AI..."
+              required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">📨 Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ SIGNUP PAGE ══════════════════════════════ -->
+  <div class="page" id="page-signup">
+    <div class="page-header">
+      <h1>🌿 Create Your Account</h1>
+      <p>Join NutriFit AI and start your health transformation today</p>
+    </div>
+    <div class="form-page">
+      <div class="form-card">
+        {% if signup_error %}<div class="error-msg">{{ signup_error }}</div>{% endif %}
+        <h2 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Sign Up Free</h2>
+        <form method="POST" action="/signup">
+          <div class="form-group"><label>Full Name</label><input type="text" name="name" placeholder="Your full name"
+              required /></div>
+          <div class="form-group"><label>Email Address</label><input type="email" name="email"
+              placeholder="your@email.com" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" name="password"
+              placeholder="Create a strong password" required /></div>
+          <button type="submit" class="btn-submit">🚀 Create Account</button>
+        </form>
+        <div class="auth-switch">Already have an account? <a onclick="showPage('login')">Login here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ LOGIN PAGE ══════════════════════════════ -->
+  <div class="page" id="page-login">
+    <div class="page-header">
+      <h1>👋 Welcome Back</h1>
+      <p>Login to access your personalised nutrition dashboard</p>
+    </div>
+    <div class="form-page">
+      <div class="form-card">
+        {% if login_error %}<div class="error-msg">{{ login_error }}</div>{% endif %}
+        <h2 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Login to NutriFit</h2>
+        <form method="POST" action="/login">
+          <div class="form-group"><label>Email Address</label><input type="email" name="email"
+              placeholder="your@email.com" required /></div>
+          <div class="form-group"><label>Password</label><input type="password" name="password"
+              placeholder="Your password" required /></div>
+          <button type="submit" class="btn-submit">🔑 Login</button>
+        </form>
+        <div class="auth-switch">Don't have an account? <a onclick="showPage('signup')">Sign up free</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ JAVASCRIPT ══════════════════════════════ -->
+  <script>
+    // Page routing
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const pg = document.getElementById('page-' + name);
+      if (pg) pg.classList.add('active');
+      const nav = document.getElementById('nav-' + name);
+      if (nav) nav.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Check Flask context to show correct pages
+      {% if show_diet_result or show_diet_form %} showPage('diet'); {% endif %}
+      {% if show_bmi %}showPage('bmi');{% endif %}
+      {% if show_chatbot %} showPage('chatbot'); {% endif %}
+      {% if show_trainer %} showPage('trainer'); {% endif %}
+      {% if show_feedback %} showPage('feedback'); {% endif %}
+      {% if show_signup %} showPage('signup'); {% endif %}
+      {% if show_login %} showPage('login');{% endif %}
+
+    // ── CHATBOT ──
+    async function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      addMsg(msg, 'user');
+      input.value = '';
+      showTyping();
+      try {
+        const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg }) });
+        const data = await res.json();
+        removeTyping();
+        addMsg(data.response, 'bot');
+      } catch (e) {
+        removeTyping();
+        addMsg('Sorry, there was an error connecting to the AI. Please try again.', 'bot');
+      }
+    }
+
+    function sendSuggestion(text) {
+      document.getElementById('chat-input').value = text;
+      sendMessage();
+    }
+
+    function addMsg(text, type) {
+      const body = document.getElementById('chat-body');
+      const div = document.createElement('div');
+      div.className = 'msg ' + type;
+      div.innerHTML = `<div class="msg-avatar">${type === 'bot' ? '🤖' : '👤'}</div><div class="msg-bubble">${text}</div>`;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function showTyping() {
+      const body = document.getElementById('chat-body');
+      const t = document.createElement('div');
+      t.className = 'msg bot'; t.id = 'typing-ind';
+      t.innerHTML = '<div class="msg-avatar">🤖</div><div class="msg-bubble"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+      body.appendChild(t); body.scrollTop = body.scrollHeight;
+    }
+    function removeTyping() { const t = document.getElementById('typing-ind'); if (t) t.remove(); }
+
+    // ── UPI TRAINER ──
+    let currentTrainer = '';
+    function openUPI(name, upi, price) {
+      currentTrainer = name;
+      document.getElementById('modal-trainer-name').textContent = name;
+      document.getElementById('modal-upi').textContent = upi;
+      document.getElementById('modal-price').textContent = price;
+      document.getElementById('phone-reveal-area').innerHTML = '';
+      document.getElementById('upi-modal').classList.add('open');
+    }
+    function closeUPI() { document.getElementById('upi-modal').classList.remove('open'); }
+    async function confirmPayment() {
+      try {
+        const res = await fetch('/api/unlock-trainer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: currentTrainer, upi: 'paid' }) });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('phone-reveal-area').innerHTML = `<div class="phone-reveal">📞 Contact: ${data.phone}</div>`;
+        }
+      } catch (e) {
+        document.getElementById('phone-reveal-area').innerHTML = '<div class="error-msg">Payment verification failed. Please try again.</div>';
+      }
+    }
+    
+      
+    // ── STAR RATING ──
+    function setRating(val) {
+      document.getElementById('rating-val').value = val;
+      document.querySelectorAll('.star').forEach(s => {
+        s.classList.toggle('active', parseInt(s.dataset.val) <= val);
+      });
+    }
+    setRating(5);
+  </script>
+</body>
+
+</html>
