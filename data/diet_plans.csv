@@ -2,3 +2,4 @@ name,age,weight,height,preference,disease,bmi,plan_type,created_at
 Harman,22,65,164.6,Non-Vegetarian,none,24.0,Weight Maintenance,2026-04-26 12:19:54.554884
 Harman,22,70,166,Non-Vegetarian,none,25.4,Weight Loss,2026-04-26 20:50:34.537434
 Harman,22,70,166,Vegetarian,Diabetes,25.4,Weight Loss,2026-05-28 13:21:43.633001
+Harman,22,68,166,Vegetarian,None,24.7,Weight Maintenance,2026-07-13 16:14:12.088122

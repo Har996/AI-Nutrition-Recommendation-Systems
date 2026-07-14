@@ -37,8 +37,9 @@ CHATBOT_XlSX= 'chatbot.xlsx'
 # ─── Ensure data directory and CSV files exist ─────────────────────────────────
 os.makedirs('data', exist_ok=True)
 
-def ensure_csv(path, headers):
-    if not os.path.exists(path):
+def ensure_csv(path, headers):   
+    
+     if not os.path.exists(path):
         with open(path, 'w', newline='') as f:
             writer = csv.writer(f)
             writer.writerow(headers)
