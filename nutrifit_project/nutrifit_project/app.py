@@ -366,12 +366,12 @@ def unlock_trainer():
         trainer_name = data.get('name')
 
         trainers = {
-            "Rajesh Kumar": "+91-1111111111",
-            "Priya Sharma": "+91-2222222222",
-            "Amit Singh": "+91-3333333333",
-            "Neha Verma": "+91-4444444444",
-            "Suresh Patel": "+91-5555555555",
-            "Kavita Reddy": "+91-6666666666"
+            "Rajesh Kumar": "+91-9765432890",
+            "Priya Sharma": "+91-923451600",
+            "Amit Singh": "+91-9876543450",
+            "Neha Verma": "+91-92345727880",
+            "Suresh Patel": "+91-982647477",
+            "Kavita Reddy": "+91-84983683638"
         }
 
         phone = trainers.get(trainer_name)
